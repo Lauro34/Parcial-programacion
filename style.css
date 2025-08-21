@@ -1,0 +1,148 @@
+/* ====== Reset y configuración base ====== */
+* { /* Selector universal para normalizar márgenes y padding */
+  margin: 0;            /* Elimina márgenes por defecto */
+  padding: 0;           /* Elimina padding por defecto */
+  box-sizing: border-box; /* Incluye borde y padding en el cálculo de ancho/alto */
+}
+
+:root { /* Variables CSS para colores reutilizables */
+  --color-bg: #f4f4f9;       /* Color de fondo general */
+  --color-text: #222;        /* Color de texto principal */
+  --color-primary: #253745;  /* Color del botón principal */
+  --color-primary-2: #4A5C6A;/* Color del hover de botón */
+  --color-header: #11212D;   /* Color del encabezado y footer */
+  --alert-error-bg: #f8d7da; /* Fondo de alerta de error */
+  --alert-error-tx: #842029; /* Texto de alerta de error */
+  --alert-ok-bg: #d1e7dd;    /* Fondo de alerta de éxito */
+  --alert-ok-tx: #0f5132;    /* Texto de alerta de éxito */
+  --radius: 16px;            /* Radio de borde estándar */
+  --shadow: 0 4px 10px rgba(0,0,0,0.15); /* Sombra estándar */
+  --max-form-width: 400px;   /* Ancho máximo del formulario */
+  --space-1: 0.5rem;         /* Espaciado pequeño */
+  --space-2: 1rem;           /* Espaciado medio */
+  --space-3: 1.5rem;         /* Espaciado grande */
+  --space-4: 2rem;           /* Espaciado extra */
+}
+
+/* ====== Tipografía y layout base ====== */
+body { /* Estilos generales del cuerpo */
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; /* Familia de fuentes legibles */
+  background: var(--color-bg); /* Usa variable de color de fondo */
+  color: var(--color-text);    /* Color de texto por defecto */
+  display: flex;               /* Flex para estructurar header/main/footer verticalmente */
+  flex-direction: column;      /* Apila elementos en columna */
+  min-height: 100vh;           /* Altura mínima de toda la ventana */
+}
+
+header { /* Encabezado superior */
+  background: var(--color-header); /* Fondo oscuro para contraste */
+  color: white;                    /* Texto claro sobre fondo oscuro */
+  text-align: center;              /* Centra el contenido */
+  padding: var(--space-4) var(--space-2); /* Espaciado interno */
+}
+
+header h1 { /* Título principal */
+  font-size: 2rem;       /* Tamaño de fuente grande */
+  margin-bottom: .5rem;  /* Separación del subtítulo */
+}
+
+main { /* Contenedor central de la página */
+  flex: 1;                         /* Ocupa el espacio disponible entre header y footer */
+  display: flex;                   /* Flex para centrar el formulario */
+  flex-direction: column;          /* Columna para que alert/form/resultado se apilen */
+  align-items: center;             /* Centra horizontalmente */
+  gap: var(--space-2);             /* Espacio entre bloques */
+  padding: var(--space-4);         /* Margen interno */
+}
+
+/* ====== Tarjeta del formulario ====== */
+form { /* Estilos del formulario */
+  background: white;               /* Fondo blanco tipo tarjeta */
+  padding: var(--space-4);         /* Espaciado interno generoso */
+  border-radius: var(--radius);    /* Bordes redondeados */
+  box-shadow: var(--shadow);       /* Sombra sutil */
+  max-width: var(--max-form-width);/* Limita el ancho máximo */
+  width: 100%;                     /* Ocupa todo el ancho disponible hasta el máximo */
+}
+
+form label { /* Estilos de etiquetas */
+  display: block;                  /* Ocupa toda la línea */
+  margin: var(--space-2) 0 var(--space-1); /* Espaciado superior/inferior */
+}
+
+form input,
+form select,
+form button { /* Estilos comunes para inputs, select y botón */
+  width: 100%;                     /* Ancho completo del contenedor */
+  padding: 0.7rem;                 /* Altura cómoda para interactuar */
+  border: 1px solid #ccc;          /* Borde gris claro */
+  border-radius: 8px;              /* Bordes suavizados */
+  outline: none;                    /* Quita el contorno por defecto (accesibilidad gestionada por focus) */
+}
+
+form input:focus,
+form select:focus { /* Estilo al enfocar un campo */
+  border-color: var(--color-primary); /* Destaca el campo activo */
+  box-shadow: 0 0 0 3px rgba(37,55,69,0.15); /* Anillo de enfoque accesible */
+}
+
+form button { /* Estilos del botón principal */
+  background: var(--color-primary); /* Color de fondo del botón */
+  color: white;                     /* Texto blanco para contraste */
+  border: none;                     /* Sin borde por defecto */
+  margin-top: var(--space-2);       /* Separación del último campo */
+  cursor: pointer;                  /* Indica que es clickeable */
+  transition: background 0.2s ease; /* Animación suave al pasar el mouse */
+}
+
+form button:hover { /* Efecto hover en botón */
+  background: var(--color-primary-2); /* Cambia a tono secundario */
+}
+
+/* ====== Alertas ====== */
+#alert { /* Contenedor donde se pintan los mensajes */
+  max-width: var(--max-form-width); /* Alinea ancho con el formulario */
+  width: 100%;                      /* Ancho completo disponible */
+  text-align: center;               /* Centra el texto de los mensajes */
+}
+
+.alert-error { /* Estilo visual de errores */
+  background: var(--alert-error-bg); /* Fondo rojo claro */
+  color: var(--alert-error-tx);      /* Texto rojo oscuro */
+  padding: var(--space-2);           /* Relleno interno */
+  border-radius: 8px;                /* Bordes redondeados */
+}
+
+.alert-success { /* Estilo visual de confirmación/éxito */
+  background: var(--alert-ok-bg);    /* Fondo verde claro */
+  color: var(--alert-ok-tx);         /* Texto verde oscuro */
+  padding: var(--space-2);           /* Relleno interno */
+  border-radius: 8px;                /* Bordes redondeados */
+}
+
+/* ====== Resultado ====== */
+#resultado { /* Caja donde se muestra el total calculado */
+  max-width: var(--max-form-width); /* Alinea con el formulario */
+  width: 100%;                      /* Ancho completo */
+  margin-top: var(--space-2);       /* Separación respecto al formulario */
+  font-weight: 600;                 /* Hace el texto más destacado */
+  text-align: center;               /* Centra el contenido */
+}
+
+/* ====== Footer ====== */
+footer { /* Estilos del pie de página */
+  background: var(--color-header); /* Mismo color que el header para coherencia */
+  color: white;                    /* Texto claro */
+  text-align: center;              /* Centrado horizontal */
+  padding: var(--space-2);         /* Espaciado interno */
+}
+
+/* ====== Responsive (Media Query) ====== */
+@media (max-width: 600px) { /* Reglas para pantallas chicas (móviles) */
+  header h1 { /* Ajusta el tamaño del título en móviles */
+    font-size: 1.6rem; /* Un poco más chico para caber mejor */
+  }
+  form { /* Reduce padding del formulario para pantallas estrechas */
+    padding: var(--space-3); /* Menos margen interno en móvil */
+  }
+}
